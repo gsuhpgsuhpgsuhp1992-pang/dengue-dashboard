@@ -8,13 +8,13 @@
 </style></head>
 <body>
 <div class="app"><aside class="side"><div class="brand"><div class="brandmark">D</div><div class="brandcopy"><b>Dengue Insight</b><small>HEALTH DATA DASHBOARD</small></div></div><div class="navlabel">ภาพรวม</div><nav class="nav"><button class="active"><span class="ico">◫</span> <span class="navtext">Dashboard</span></button><button onclick="document.getElementById('records').scrollIntoView({behavior:'smooth'})"><span class="ico">▤</span> <span class="navtext">ข้อมูลผู้รับบริการ</span></button><button onclick="openAdmin()"><span class="ico">⇧</span> <span class="navtext">นำเข้าข้อมูล</span></button></nav><div class="sidebottom"><strong>ข้อมูลสังเคราะห์</strong>ตัวอย่างเพื่อสาธิตการทำ Dashboard<br>ไม่มีข้อมูลผู้ป่วยจริง</div></aside>
-<main class="main"><header class="top"><div><div class="eyebrow">Dengue surveillance · 2025</div><h1>ภาพรวมข้อมูลไข้เลือดออก</h1></div><div class="actions"><span class="status" id="dataStatus">ยังไม่ได้โหลดข้อมูล</span><button class="btn" id="sheetLink" disabled onclick="openSheet()">↗ เปิด Google Sheet</button><button class="btn primary" onclick="openAdmin()">＋ นำเข้าข้อมูล</button></div></header>
+<main class="main"><header class="top"><div><div class="eyebrow">Dengue surveillance · 2025</div><h1>ภาพรวมข้อมูลไข้เลือดออก</h1></div><div class="actions"><span class="status" id="dataStatus">กำลังโหลดข้อมูล…</span><button class="btn" id="sheetLink" disabled onclick="openSheet()">↗ เปิด Google Sheet</button><button class="btn primary" onclick="openAdmin()">＋ นำเข้าข้อมูล</button></div></header>
 <div class="banner"><strong>หมายเหตุข้อมูล</strong> ชุดข้อมูลนี้เป็นข้อมูลสังเคราะห์ ใช้สาธิตและฝึกทำรายงานเท่านั้น ไม่ใช่ข้อมูลผู้ป่วยจริงหรือเกณฑ์วินิจฉัย</div>
 <div class="filters"><label for="areaFilter">พื้นที่บริการ</label><select id="areaFilter"><option value="ทั้งหมด">ทั้งหมด</option></select><label for="genderFilter">เพศ</label><select id="genderFilter"><option value="ทั้งหมด">ทั้งหมด</option></select><input id="search" placeholder="ค้นหารหัสผู้ป่วย…" aria-label="ค้นหารหัสผู้ป่วย"></div>
 <section class="kpis"><article class="card kpi" style="--tint:#e5f4f0"><div class="kpihead"><span class="kpiico">◎</span> รายการรับบริการ</div><div class="kpinum" id="kCases">—</div><div class="kpisub">หลังใช้ตัวกรอง</div></article><article class="card kpi" style="--tint:#edf0fb;--tone:#6979bd"><div class="kpihead"><span class="kpiico">◷</span> อายุเฉลี่ย</div><div class="kpinum" id="kAge">—</div><div class="kpisub">ปี</div></article><article class="card kpi" style="--tint:#fff0e7;--tone:#d78250"><div class="kpihead"><span class="kpiico">◇</span> พบภาวะแทรกซ้อน</div><div class="kpinum" id="kComp">—</div><div class="kpisub" id="kCompPct">ของรายการที่แสดง</div></article><article class="card kpi" style="--tint:#fff7df;--tone:#b9872f"><div class="kpihead"><span class="kpiico">◴</span> ระยะเวลารับบริการ</div><div class="kpinum" id="kStay">—</div><div class="kpisub">วันเฉลี่ย</div></article></section>
-<section class="grid"><article class="card chartcard"><div class="cardtitle"><div><h2>จำนวนรับบริการรายเดือน</h2><p>แนวโน้มตามวันที่รับบริการ</p></div><span class="legend"><i class="dot"></i>รายการ</span></div><canvas id="monthChart" aria-label="กราฟจำนวนผู้รับบริการรายเดือน"></canvas><div id="monthEmpty" class="empty">นำเข้าไฟล์ Excel เพื่อแสดงกราฟ</div></article><article class="card chartcard"><div class="cardtitle"><div><h2>ระดับความรุนแรงจำลอง</h2><p>สัดส่วนของรายการที่แสดง</p></div></div><canvas id="severityChart" aria-label="กราฟสัดส่วนความรุนแรง"></canvas><div id="severityEmpty" class="empty">รอข้อมูลจากไฟล์ Excel</div></article></section>
-<section class="lower"><article class="card insight"><h2>ประเด็นสำคัญ</h2><div class="insightlist" id="insights"><div class="insightrow"><div class="insightico">i</div><div><b>เริ่มต้นใช้งาน</b><span>เข้าสู่ระบบผู้ดูแล แล้วเลือกไฟล์ XLSX เพื่อแสดงผล</span></div></div></div></article><article class="card tablecard" id="records"><h2>รายการล่าสุด</h2><div class="tablewrap"><table><thead><tr><th>รหัส</th><th>อายุ</th><th>เพศ</th><th>วันที่รับบริการ</th><th>ความรุนแรง</th><th>ผลลัพธ์</th></tr></thead><tbody id="recordRows"><tr><td colspan="6" style="text-align:center;color:#87949a;padding:28px">ยังไม่มีข้อมูล</td></tr></tbody></table></div><div class="pagination"><span id="pageInfo">—</span><div><button onclick="changePage(-1)">‹</button> <button onclick="changePage(1)">›</button></div></div></article></section>
-<div class="foot">Dashboard แสดงผลจากไฟล์ที่นำเข้าในเบราว์เซอร์ · Google Sheet ใช้เก็บข้อมูลร่วมกัน</div></main></div>
+<section class="grid"><article class="card chartcard"><div class="cardtitle"><div><h2>จำนวนรับบริการรายเดือน</h2><p>แนวโน้มตามวันที่รับบริการ</p></div><span class="legend"><i class="dot"></i>รายการ</span></div><canvas id="monthChart" aria-label="กราฟจำนวนผู้รับบริการรายเดือน"></canvas><div id="monthEmpty" class="empty">กำลังโหลดข้อมูลจากไฟล์…</div></article><article class="card chartcard"><div class="cardtitle"><div><h2>ระดับความรุนแรงจำลอง</h2><p>สัดส่วนของรายการที่แสดง</p></div></div><canvas id="severityChart" aria-label="กราฟสัดส่วนความรุนแรง"></canvas><div id="severityEmpty" class="empty">กำลังโหลดข้อมูลจากไฟล์…</div></article></section>
+<section class="lower"><article class="card insight"><h2>ประเด็นสำคัญ</h2><div class="insightlist" id="insights"><div class="insightrow"><div class="insightico">i</div><div><b>กำลังโหลดข้อมูล</b><span>โปรดรอสักครู่…</span></div></div></div></article><article class="card tablecard" id="records"><h2>รายการล่าสุด</h2><div class="tablewrap"><table><thead><tr><th>รหัส</th><th>อายุ</th><th>เพศ</th><th>วันที่รับบริการ</th><th>ความรุนแรง</th><th>ผลลัพธ์</th></tr></thead><tbody id="recordRows"><tr><td colspan="6" style="text-align:center;color:#87949a;padding:28px">กำลังโหลดข้อมูล…</td></tr></tbody></table></div><div class="pagination"><span id="pageInfo">—</span><div><button onclick="changePage(-1)">‹</button> <button onclick="changePage(1)">›</button></div></div></article></section>
+<div class="foot">Dashboard แสดงผลจากชุดข้อมูลกลาง · Google Sheet ใช้เก็บข้อมูลร่วมกัน</div></main></div>
 <div class="modalback" id="adminModal"><div class="modal"><h2>นำเข้าข้อมูล</h2><p>ลงชื่อเข้าใช้ผู้ดูแลก่อนเลือกไฟล์และส่งข้อมูลไปยัง Google Sheet</p><div class="field"><label>Apps Script Web App URL</label><input id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec"></div><div class="field"><label>ชื่อผู้ใช้</label><input id="username" value="admin" autocomplete="username"></div><div class="field"><label>รหัสผ่าน</label><input id="password" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginAdmin()"></div><div class="modalmsg" id="modalMsg"></div><div class="modalrow"><button class="btn" onclick="closeAdmin()">ปิด</button><button class="btn primary" id="loginBtn" onclick="loginAdmin()">เข้าสู่ระบบ</button></div><div id="uploadZone" class="hide"><div class="tip">เข้าสู่ระบบแล้ว · เลือกไฟล์ <b>.xlsx</b> ที่มีชีต <b>Data</b> และหัวคอลัมน์ตามไฟล์ชุดข้อมูลรวม ระบบจะแสดงข้อมูลที่นี่และบันทึกลง Google Sheet</div><div class="field"><label>ไฟล์ Excel</label><input id="xlsxFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div><div class="modalrow"><button class="btn primary" id="uploadBtn" onclick="importFile()" >อ่านไฟล์และบันทึกลง Google Sheets</button></div></div></div></div>
 <iframe name="gasFrame" id="gasFrame" title="ผลการเชื่อมต่อ Apps Script" class="hide"></iframe><form id="gasForm" method="post" target="gasFrame" class="hide"><input name="payload" id="gasPayload"></form>
 <script>
@@ -52,21 +52,31 @@ function loadCache(){
   return false;
 }
 
-async function tryAutoLoadFromGas(){
-  if(!gasUrl)return;
+async function loadBundledXlsx(){
   try{
-    const res=await fetch(gasUrl);
-    const json=await res.json();
-    if(json&&Array.isArray(json.rows)&&json.rows.length){
-      rows=json.rows;
-      if(json.url){sheetUrl=json.url;$('sheetLink').disabled=false;}
-      const st=`${fmt(rows.length)} รายการ · ซิงค์ออนไลน์แล้ว`;
-      $('dataStatus').textContent=st;
+    const res=await fetch('./data.xlsx?t='+Date.now());
+    if(!res.ok)throw Error('no-file');
+    const blob=await res.blob();
+    const parsed=await readXlsx(blob);
+    if(parsed&&parsed.length){
+      rows=parsed;
       setupFilters();
       filterData();
+      const st=`${fmt(rows.length)} รายการ · พร้อมใช้งาน`;
+      $('dataStatus').textContent=st;
       saveCache(rows,sheetUrl,st);
+      return true;
     }
-  }catch(e){}
+  }catch(e){
+    if(!rows.length){
+      $('dataStatus').textContent='ยังไม่ได้โหลดข้อมูล';
+      $('monthEmpty').textContent='นำเข้าไฟล์ Excel เพื่อแสดงกราฟ';
+      $('severityEmpty').textContent='รอข้อมูลจากไฟล์ Excel';
+      $('insights').innerHTML='<div class="insightrow"><div class="insightico">i</div><div><b>เริ่มต้นใช้งาน</b><span>เข้าสู่ระบบผู้ดูแล แล้วเลือกไฟล์ XLSX เพื่อแสดงผล</span></div></div>';
+      $('recordRows').innerHTML='<tr><td colspan="6" style="text-align:center;color:#87949a;padding:28px">ยังไม่มีข้อมูล</td></tr>';
+    }
+  }
+  return false;
 }
 
 function openAdmin(){$('adminModal').classList.add('open');$('gasUrl').value=localStorage.getItem('dengueGasUrl')||DEFAULT_GAS;if(token){$('uploadZone').classList.remove('hide');$('loginBtn').classList.add('hide');$('modalMsg').textContent='ยืนยันตัวตนแล้ว';}}
@@ -84,7 +94,7 @@ function num(v){const n=Number(v);return Number.isFinite(n)?n:0}
 function fmt(n){return Number(n||0).toLocaleString('th-TH')}
 function pct(n,d){return d?(100*n/d).toFixed(1)+'%':'0%'}
 function setupFilters(){const fill=(id,col)=>{const s=$(id),old=s.value;const vals=[...new Set(rows.map(r=>r[col]).filter(Boolean))].sort();s.innerHTML='<option value="ทั้งหมด">ทั้งหมด</option>'+vals.map(v=>`<option>${esc(v)}</option>`).join('');if(vals.includes(old))s.value=old};fill('areaFilter',C.area);fill('genderFilter',C.sex)}
-function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function esc(s){return String(s??'').replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');}
 function filterData(){const area=$('areaFilter').value,sex=$('genderFilter').value,q=$('search').value.trim().toLowerCase();filtered=rows.filter(r=>(area==='ทั้งหมด'||r[C.area]===area)&&(sex==='ทั้งหมด'||r[C.sex]===sex)&&(!q||String(r[C.id]).toLowerCase().includes(q)));page=0;render()}
 function render(){const n=filtered.length,ages=filtered.map(r=>num(r[C.age])).filter(v=>v>0),stay=filtered.map(r=>num(r[C.stay])).filter(v=>v>0),comp=filtered.filter(r=>r[C.complication]==='มี').length;$('kCases').textContent=fmt(n);$('kAge').textContent=ages.length?(ages.reduce((a,b)=>a+b,0)/ages.length).toFixed(1):'—';$('kComp').textContent=fmt(comp);$('kCompPct').textContent=`${pct(comp,n)} ของรายการที่แสดง`;$('kStay').textContent=stay.length?(stay.reduce((a,b)=>a+b,0)/stay.length).toFixed(1):'—';drawMonth();drawSeverity();renderInsights();renderTable();}
 function canvasCtx(id){const c=$(id),dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);return{x,w,h}}
@@ -96,6 +106,7 @@ function changePage(d){page=Math.max(0,Math.min(Math.ceil(filtered.length/10)-1,
 async function importFile(){const f=$('xlsxFile').files[0];if(!f){setMsg('กรุณาเลือกไฟล์ XLSX',true);return}if(f.size>20*1024*1024){setMsg('ไฟล์มีขนาดเกิน 20 MB',true);return}$('uploadBtn').disabled=true;setMsg('กำลังอ่านและตรวจสอบไฟล์…');try{const parsed=await readXlsx(f);if(!parsed.length)throw Error('ไม่พบแถวข้อมูลในชีต Data');if(parsed.length>20000)throw Error('รองรับไม่เกิน 20,000 รายการต่อการนำเข้า');rows=parsed;setupFilters();filterData();const stInit=`${fmt(rows.length)} รายการ · ${esc(f.name)}`;$('dataStatus').textContent=stInit;saveCache(rows,sheetUrl,stInit);setMsg('กำลังบันทึกลง Google Sheet…');const res=await postPayload({action:'import',token,headers:EXPECTED,rows});if(!res.ok)throw Error(res.message||'บันทึก Google Sheet ไม่สำเร็จ');sheetUrl=res.url;$('sheetLink').disabled=false;const stSaved=`${fmt(rows.length)} รายการ · บันทึกแล้ว`;$('dataStatus').textContent=stSaved;saveCache(rows,sheetUrl,stSaved);setMsg(res.created?'สร้าง Google Sheet ใหม่และบันทึกข้อมูลสำเร็จ':'อัปเดต Google Sheet สำเร็จ');}catch(e){setMsg(e.message,true)}finally{$('uploadBtn').disabled=false}}
 function openSheet(){if(sheetUrl)window.open(sheetUrl,'_blank','noopener')}
 $('areaFilter').addEventListener('change',filterData);$('genderFilter').addEventListener('change',filterData);$('search').addEventListener('input',filterData);window.addEventListener('resize',()=>{if(rows.length)render()});$('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))closeAdmin()});
+
 loadCache();
-tryAutoLoadFromGas();
+loadBundledXlsx();
 </script></body></html>
